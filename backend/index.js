@@ -11,12 +11,12 @@ import cors from 'cors';
 
 const app = express();
 const PORT = process.env.PORT;
-console.log("ye h port", PORT);
+
 
 app.use(express.json());
 app.use(
   session({
-    secret: "tamdev",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
   }),
